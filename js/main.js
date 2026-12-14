@@ -13,7 +13,7 @@
     doi: '',          // optional, e.g. 'https://doi.org/...'
     license: 'CC BY-NC-SA 4.0',
     size: '',         // optional file size shown near the button, e.g. '4.2 MB'
-    pdf: '',  // leave empty until the anthology is published
+    pdf: 'assets/ASAI-Anthology-First-Edition-2026.pdf',
     url: '',          // page address for citations; empty uses the address of this page
     siteUrl: 'https://asai.genderingaiconference.org/'       // ASAI website address for the footer link
   };
