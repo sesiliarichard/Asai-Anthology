@@ -12,15 +12,15 @@
     isbn: '',         // optional
     doi: '',          // optional, e.g. 'https://doi.org/...'
     license: 'CC BY-NC-SA 4.0',
-    size: '',         // optional file size shown near the button, e.g. '4.2 MB'
-    pdf: 'assets/ASAI-Anthology-First-Edition-2026.pdf',
-    url: '',          // page address for citations; empty uses the address of this page
+    size: '19.7 MB',       // optional file size shown near the button, e.g. '4.2 MB'
+    pdf: 'https://tnuztjayhzkrjhxjtgkf.supabase.co/storage/v1/object/public/publications/ASAI%20Anthology%20First%20Edition%202026.pdf?download=ASAI-Anthology-First-Edition-2026.pdf',
+    url: 'https://asai.ksgen.or.tz/anthology/',       // page address for citations; empty uses the address of this page
     siteUrl: 'https://asai.genderingaiconference.org/'       // ASAI website address for the footer link
   };
   var LEAD = 'An anthology by fellows of the inaugural cohort of the African Women School of AI, on what AI looks like when it is built from the lived experience of African women.';
   var INTRO = [
     'Algorithms from the Ground Up: Decolonial and Feminist Interventions brings together the reflections, research and experiences of fellows from the inaugural cohort of the African Women School of AI. It asks what artificial intelligence would look like if its foundations were shaped by the lived experiences, knowledge systems, histories and aspirations of African women.',
-    'Across twelve chapters, contributors write about agriculture, climate resilience, health, geospatial intelligence, wildlife conservation, intellectual property, language inclusion, digital education and gender-based violence. Each begins with the people, places and experiences that shaped the questions behind the technical work.',
+    'Across eleven chapters, contributors write about agriculture, climate resilience, health, geospatial intelligence, wildlife conservation, intellectual property, language inclusion, digital education and gender-based violence. Each begins with the people, places and experiences that shaped the questions behind the technical work.',
     'Curation and editorial: Rebecca Ryakitimbo. Coordination: Abigail Emanuel. Design and illustration: Rolland Matafu. Contributing authors: fellows of the African Women School of AI.',
     'The anthology is published by the African Women School of AI (ASAI), a Pan-African learning community of feminist technologists and an initiative of Core23Lab and KSGen, under Nyakinywa House. The inaugural cohort was sponsored by Mozilla Common Voice.'
   ];
@@ -38,17 +38,30 @@
     { name: 'Chinatu Anyanwu', role: 'Computer scientist and lecturer, Nigeria', chapter: 'The Politics of the Algorithm: Questioning Neutrality and Designing for African Realities' },
     { name: 'Mary Kama', role: 'Data scientist, Nigeria', chapter: 'Lived Experience as Innovation: A Climate-Aware AI for Health and Agriculture' },
     { name: 'Jacqueline Jijide', role: 'Development and communications professional, Malawi', chapter: 'From Rural Malawi to Gendering AI: Advocating for Digital Inclusion and Local Knowledge' },
-    { name: 'Susan Otieno', role: 'Lawyer and intellectual property researcher, Kenya', chapter: 'Protecting the Creative Economy: Navigating AI, IP, and Cultural Ethics in Africa' },
     { name: 'Chidimma Frances', role: 'Research fellow in agricultural extension, Nigeria', chapter: 'The Feminist Data Gap: Reclaiming Knowledge and Designing Inclusive Agri-Tech' },
     { name: 'Nwajiunor Edgar-Odurombi', role: 'Data scientist, Nigeria', chapter: 'Mapping Inequality: Using Geospatial AI to Reveal Urban Vulnerability and Build with Intention' },
     { name: 'Judith Kavira', role: 'Network and telecommunications engineer, DR Congo', chapter: 'Bridging the Language Barrier: Mentorship and Inclusive AI in a French-Speaking Context' },
     { name: 'Khatali Anne', role: 'Finance and development economics researcher, Kenya', chapter: 'From Subsistence to Smart Farming: The Urgency of Ground-Up Data for Agricultural AI' },
-    { name: 'Kevin Ziyada', role: 'Mobile developer and UI/UX designer, Uganda', chapter: 'Omukazi Aguma: Building Systems That Protect, From GBV Detection to Language Inclusion' },
+    { name: 'Kevin Ziyada Aseru', role: 'Mobile developer and UI/UX designer, Uganda', chapter: 'Omukazi Aguma: Building Systems That Protect, From GBV Detection to Language Inclusion' },
     { name: 'Abigail Emanuel', role: 'Electrical and computer engineer, Tanzania', chapter: 'From Classroom to Conservation: An African Woman\'s Journey to Building AI for Wildlife Protection' },
     { name: 'Ifeoma Quinette Anugwa', role: 'Agricultural extension lecturer and researcher, Nigeria', chapter: 'Co-Creating Climate Resilience: An AI-Enabled Weather System Built with Women Farmers' }
   ];
   /* =================================================== */
 
+    var PHOTOS = {
+    'Rebecca Ryakitimbo': 'assets/rebecca.png',
+    'Doreen Luhanga': 'assets/doreen 2.png',
+    'Chinatu Anyanwu': 'assets/Chinatu.png',
+    'Mary Kama': 'assets/MARY_KARMA.png',
+    'Jacqueline Jijide': 'assets/JACLKNE JIJIDE.png',
+    'Chidimma Frances': 'assets/chidimma 2.png',
+    'Nwajiunor Edgar-Odurombi': 'assets/Nwajiunor.png',
+    'Judith Kavira': 'assets/judith.png',
+    'Khatali Anne': 'assets/Anne_Khatali_transparent.png',
+    'Kevin Ziyada Aseru': 'assets/Kevin.png',
+    'Abigail Emanuel': 'assets/abby.png',
+    'Ifeoma Quinette Anugwa': 'assets/Ifeoma_Anugwa__1_.png'
+  };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var pageUrl = CONFIG.url || location.href.split('#')[0];
@@ -84,7 +97,7 @@
     var tag = p.ph ? '<span class="tag soft">Placeholder</span>' : (isEditor ? '<span class="tag green">Editor</span>' : '');
     var body = '<h3>' + esc(p.name) + '</h3><p class="by">' + esc(p.role || '') + '</p>' + (!isEditor && p.chapter ? '<p class="ch">' + esc(p.chapter) + '</p>' : '');
     return '<article class="card ' + (isEditor ? '' : 'person ') + 'v' + (i % 4) + '" data-q="' + esc((p.name + ' ' + (p.role || '') + ' ' + (p.chapter || '')).toLowerCase()) + '">' + tag +
-      '<div class="av" aria-hidden="true">' + esc(initials(p.name)) + '</div>' + (isEditor ? '<div>' + body + '</div>' : body) + '</article>';
+      '<div class="av"' + (PHOTOS[p.name] ? '' : ' aria-hidden="true"') + '>' + (PHOTOS[p.name] ? '<img src="' + esc(PHOTOS[p.name]) + '" alt="' + esc(p.name) + '" loading="lazy">' : esc(initials(p.name))) + '</div>' + (isEditor ? '<div>' + body + '</div>' : body) + '</article>';
   }
   $('editors').innerHTML = EDITORS.map(function (p, i) { return person(p, i, true); }).join('');
   $('people').innerHTML = AUTHORS.map(function (p, i) { return person(p, i, false); }).join('');
@@ -135,7 +148,6 @@
   /* share */
   var enc = encodeURIComponent(pageUrl);
   $('shLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc;
-  $('shX').href = 'https://twitter.com/intent/tweet?url=' + enc + '&text=' + encodeURIComponent(CONFIG.title + ': ' + CONFIG.subtitle);
   $('copyLink').addEventListener('click', function () { copyText(pageUrl, 'Link copied'); });
 
   /* menu */
